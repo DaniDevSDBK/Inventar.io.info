@@ -12,34 +12,42 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Upload and deploy run in separate jobs, with one delayed retry, because a freshly
+# uploaded artifact is not always listed yet (actions/deploy-pages#451).
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
+  upload:
+    runs-on: ubuntu-24.04
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
+      - name: Check out repository
+        uses: actions/checkout@v5
       - name: Prepare static site
         run: |
-          mkdir -p _site/assets
-          cp index.html _site/index.html
-          cp -R assets/. _site/assets/
-          if [ -f demoInventario.mp4 ]; then cp demoInventario.mp4 _site/demoInventario.mp4; fi
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v4
+          mkdir -p _site
+          cp index.html _site/
+          cp -R assets _site/assets
+      - name: Upload website files
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
+  deploy:
+    needs: upload
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Wait for the artifact to be listed
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+      - name: Retry the deployment
+        id: retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
