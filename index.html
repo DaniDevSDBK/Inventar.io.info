@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://danidevsdbk.github.io/Inventar.io.info/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Inventar.io · Control de inventario para equipos">
-  <meta property="og:description" content="Qué hay, dónde está y qué queda libre. Prueba la estantería de demostración.">
+  <meta property="og:description" content="Qué hay, dónde está y qué queda libre. Prueba la demo con el almacén de un club.">
   <meta property="og:url" content="https://danidevsdbk.github.io/Inventar.io.info/">
   <meta property="og:image" content="https://danidevsdbk.github.io/Inventar.io.info/assets/compartir.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -41,44 +41,27 @@
         <p class="entradilla">Inventar.io te dice qué hay, en qué estante y cuánto queda libre. Lo usa todo el equipo, desde el móvil o el ordenador.</p>
         <div class="acciones">
           <a class="boton" href="#contacto">Pedir presentación</a>
-          <a class="enlace" href="#demo">Probar la estantería</a>
+          <a class="enlace" href="#demo">Probar la demo</a>
         </div>
       </div>
 
       <div class="ancho" id="demo">
         <div class="demo" data-demo>
-          <div class="demo-barra">
-            <label class="busqueda">
-              <span class="solo-lector">Buscar material en la demo</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-              <input type="search" placeholder="Busca: petos, balón, botiquín…" autocomplete="off" data-buscar>
-            </label>
+          <div class="demo-almacen">
+            <h2 class="demo-titulo">Prueba a moverte por el almacén de un club.</h2>
+            <p>Cada estantería lleva su etiqueta. Toca una para escanearla y apunta lo que sacas, metes o reservas.</p>
+            <div class="etiquetas" data-etiquetas></div>
             <button class="boton-texto" type="button" data-reiniciar>Empezar de nuevo</button>
           </div>
-          <div class="demo-cuerpo">
-            <div class="estanteria" role="group" aria-label="Estantería de demostración. Elige un hueco." data-estanteria></div>
-            <div class="ficha" data-ficha>
-              <p class="ficha-codigo" data-codigo>A-01</p>
-              <h2 data-nombre>Balones de partido</h2>
-              <dl>
-                <div><dt>Hay</dt><dd data-hay>0</dd></div>
-                <div><dt>Apartado</dt><dd data-apartado>0</dd></div>
-                <div class="libre"><dt>Libre</dt><dd data-libre>0</dd></div>
-              </dl>
-              <p class="aviso" data-aviso hidden>Queda poco: toca reponer</p>
-              <div class="ficha-botones">
-                <button type="button" data-accion="salida">Sacar 1</button>
-                <button type="button" data-accion="entrada">Meter 1</button>
-                <button type="button" data-accion="apartar">Apartar 1</button>
-              </div>
+          <div class="movil">
+            <div class="movil-pantalla">
+              <div class="movil-estado" aria-hidden="true"><span>9:41</span><i></i><span>5G ▮</span></div>
+              <div class="app" data-pantalla></div>
+              <div class="visor" data-visor hidden><div class="visor-marco"><div data-visor-qr></div></div><p>Leyendo etiqueta…</p></div>
             </div>
           </div>
-          <div class="registro">
-            <h3>Historial</h3>
-            <ol data-registro aria-live="polite"></ol>
-          </div>
         </div>
-        <p class="nota">Demostración simplificada con datos inventados. No guarda nada y no es la pantalla real de la aplicación.</p>
+        <p class="nota">Recreación de la aplicación con un club y datos inventados. Funciona solo en esta página y no guarda nada.</p>
       </div>
       <noscript><p class="ancho nota">La demostración necesita JavaScript. Puedes pedir una presentación guiada por correo.</p></noscript>
     </section>
@@ -94,7 +77,7 @@
             <p>Las etiquetas QR y NFC ahorran tiempo, pero no son obligatorias.</p>
           </div>
           <div class="pieza-dibujo dibujo-etiqueta" aria-hidden="true">
-            <div class="etiqueta"><svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges"><path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0zM9 0h2v1H9zM12 1h1v3h-1zM9 3h1v2H9zM11 5h2v2h-2zM0 9h2v1H0zM3 8h1v3H3zM5 9h3v1H5zM9 8h3v2H9zM13 9h2v1h-2zM16 8h1v2h-1zM18 9h3v1h-3zM8 12h2v1H8zM11 11h1v3h-1zM14 12h3v1h-3zM19 11h1v3h-1zM9 15h1v3H9zM12 15h3v1h-3zM11 18h2v1h-2zM16 15h2v2h-2zM19 16h2v1h-2zM14 18h1v3h-1zM17 18h3v1h-3zM9 20h2v1H9zM18 20h1v1h-1z"/><path class="hueco" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2z"/></svg><div><b>B-02</b><span>Petos amarillos</span></div></div>
+            <div class="etiqueta"><svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges"><path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0zM9 0h2v1H9zM12 1h1v3h-1zM9 3h1v2H9zM11 5h2v2h-2zM0 9h2v1H0zM3 8h1v3H3zM5 9h3v1H5zM9 8h3v2H9zM13 9h2v1h-2zM16 8h1v2h-1zM18 9h3v1h-3zM8 12h2v1H8zM11 11h1v3h-1zM14 12h3v1h-3zM19 11h1v3h-1zM9 15h1v3H9zM12 15h3v1h-3zM11 18h2v1h-2zM16 15h2v2h-2zM19 16h2v1h-2zM14 18h1v3h-1zM17 18h3v1h-3zM9 20h2v1H9zM18 20h1v1h-1z"/><path class="hueco" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2z"/></svg><div><b>ALM-02</b><span>Petos y escudos</span></div></div>
           </div>
         </article>
 

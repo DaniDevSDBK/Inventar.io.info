@@ -13,7 +13,7 @@ Inventar.io es una aplicación de inventario para equipos que comparten material
 
 ## Qué hay en la web
 
-- Una **estantería de demostración** para buscar, sacar, meter y apartar material. Usa datos inventados, funciona solo en la página y no muestra la pantalla real de la aplicación.
+- Una **demo** que recrea la aplicación con el almacén inventado de un club: etiquetas para escanear, entradas, salidas, reservas, avisos e historial. Funciona solo en la página.
 - Qué resuelve el producto, para quién es, cómo se empieza y las preguntas habituales.
 
 ## Desarrollo
@@ -24,7 +24,7 @@ Es una página estática, sin dependencias ni compilación.
 |---|---|
 | `index.html` | Textos y estructura |
 | `assets/estilos.css` | Diseño |
-| `assets/demo.js` | La estantería de demostración |
+| `assets/demo.js` | La demo de la portada |
 | `assets/fonts/` | Schibsted Grotesk y Spline Sans Mono, con licencia OFL |
 
 Cada cambio en `main` se publica en GitHub Pages.
