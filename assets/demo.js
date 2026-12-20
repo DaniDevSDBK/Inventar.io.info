@@ -1,4 +1,4 @@
-// Demostración de la portada: recrea la aplicación con datos inventados de un club. Vive solo en esta página.
+// Demostración de la portada con datos inventados. Vive solo en esta página: no se conecta a nada ni guarda nada.
 (() => {
   const copiar = document.querySelector("[data-copiar]");
   copiar?.addEventListener("click", async () => {
@@ -127,7 +127,7 @@
       html = marco(`<h3 class="app-titulo">Avisos</h3><p class="app-sub">Lo que hay que reponer o ya no queda libre.</p>`,
         `<ul class="app-tarjeta">${filas.join("") || '<li class="app-vacio">Todo en orden.</li>'}</ul>`);
     } else {
-      html = marco(`<h3 class="app-titulo">Movimientos</h3><p class="app-sub">Quién movió qué, y cuándo. No se pueden borrar.</p>`,
+      html = marco(`<h3 class="app-titulo">Movimientos</h3><p class="app-sub">Quién movió qué, y cuándo.</p>`,
         `<ul class="app-tarjeta app-historial">${movimientos.map(([h, tipo, , nombre, sitio, cant, quien]) => `<li><span class="app-tipo ${simple(tipo)}">${tipo}</span><span><b>${esc(nombre)}</b><small>${sitio} · ${esc(quien)} · ${h}</small></span><strong>${cant}</strong></li>`).join("")}</ul>`);
     }
     const desplazado = $(".app-contenido", pantalla)?.scrollTop ?? 0;
